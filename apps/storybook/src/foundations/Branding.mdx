@@ -32,6 +32,8 @@ The brand colour ramps, `--color-brand-primary-50` to `--color-brand-tertiary-10
 
 The tokens of a component are its styling API. A token that no mode changes, such as `--button-radius`, is declared once on `:root` and overridden there, like a brand value. Any other token is set on the components themselves, through a selector that matches them. A value that points at a role resolves on the component, so it keeps following the theme and the surface.
 
+Where no token covers a change in one place, such as a layout correction, style a part: `::part(<name>)` of a web component, or the BEM class of the React element, such as `.ui-checkbox-field__control`. The API table of each component lists its parts. A change of the look of every instance belongs in tokens.
+
 ## Several brands
 
 The Themes role `effect/backdrop-blur` supplies the backdrop blur radius for Dialog and Drawer. Its shared Components token is `--overlay-backdrop-blur`.
