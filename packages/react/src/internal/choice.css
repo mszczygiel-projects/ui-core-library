@@ -74,8 +74,13 @@
   flex: none;
   inline-size: var(--_control-inline-size);
   block-size: var(--_control-block-size);
+}
 
-  /* The control sits in the middle of the first line of the text. */
+/*
+ * The control sits in the middle of the first line of the text. Without a visible label it is
+ * alone in its label and takes no offset, so a container can centre it.
+ */
+.ui-choice__control:not(:only-child) {
   margin-block-start: max(0px, (var(--_line-block-size) - var(--_control-block-size)) / 2);
 }
 

@@ -7,7 +7,8 @@
 - Component CSS reads only the Components layer, the focus-ring roles and the motion primitives. It writes no raw value apart from keywords and zero.
 - `Icon` of React is the one exception: it reads the icon size roles of Sizes, since its `size` names them ([04](04-icons.md)).
 - A component declares only private custom properties, `--_*`. It sets them from tokens, switches them by state, and never declares a token of the library.
-- **The tokens are the styling API.** A consumer sets them on `:root` for values that no mode changes, or on a selector that matches the components. There are no other hooks.
+- **The tokens are the styling API.** A consumer sets them on `:root` for values that no mode changes, or on a selector that matches the components. The library declares no other custom property for a consumer to set.
+- **Parts are for local adjustments.** Where no token covers a change in one place, such as a layout correction, a consumer styles a part: `::part(<name>)` of a web component, the BEM class of a React element. A change of the look of every instance belongs in tokens.
 
 ### Each implementation
 
