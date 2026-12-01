@@ -117,6 +117,21 @@ export function checkedControlContract<Props extends CheckedControlContractProps
     expect(tree.find((node) => node.role === options.role)?.name).toBe('Author name');
   });
 
+  it('sits at the start of its box without a visible label', async () => {
+    const control = await mount({ label: '' }, { attributes: { 'aria-label': 'Author name' } });
+    const base = control.part('base').getBoundingClientRect();
+    const box = control.part('control').getBoundingClientRect();
+    expect(box.top).toBe(base.top);
+    expect(box.height).toBe(base.height);
+  });
+
+  it('sits in the middle of the first line of its visible label', async () => {
+    const control = await mount();
+    const text = control.part('label-text').getBoundingClientRect();
+    const box = control.part('control').getBoundingClientRect();
+    expect(box.top + box.height / 2).toBeCloseTo(text.top + text.height / 2, 0);
+  });
+
   it('toggles from its label and with Space, and reports each change once', async () => {
     const changed = vi.fn<NonNullable<CheckedControlContractProps['onCheckedChange']>>();
     const control = await mount({ onCheckedChange: changed });

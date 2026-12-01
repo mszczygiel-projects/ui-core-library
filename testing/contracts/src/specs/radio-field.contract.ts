@@ -33,6 +33,15 @@ export function radioFieldContract(adapter: Mount<RadioFieldContractProps>): voi
     expect(radio?.description).toBe('Fits children');
   });
 
+  it('sits at the start of its box without a visible label', async () => {
+    const option = await adapter({ value: 'small' }, { attributes: { 'aria-label': 'Small' } });
+    mounted.push(option);
+    const base = option.part('base').getBoundingClientRect();
+    const box = option.part('control').getBoundingClientRect();
+    expect(box.top).toBe(base.top);
+    expect(box.height).toBe(base.height);
+  });
+
   it('has no state and submits nothing outside a group', async () => {
     const { form, fieldset } = formFixture(fixtures);
     const option = await adapter({ value: 'small', label: 'Small' }, { parent: fieldset });
